@@ -1,12 +1,12 @@
-/* ==========================================
-   Dayana Russell IT Portfolio
-   JavaScript
-========================================== */
+/* =========================================
+   DAYANA RUSSELL
+   IT PORTFOLIO JAVASCRIPT
+========================================= */
 
 
-/* --------------------------
-   MOBILE MENU
--------------------------- */
+/* =========================================
+   MOBILE NAVIGATION
+========================================= */
 
 const menuToggle =
     document.getElementById("menuToggle");
@@ -19,36 +19,44 @@ if (menuToggle && navLinks) {
 
     menuToggle.addEventListener("click", () => {
 
-        const menuIsOpen =
+        const menuOpen =
             navLinks.classList.toggle("active");
+
 
         menuToggle.setAttribute(
             "aria-expanded",
-            menuIsOpen
+            menuOpen
         );
 
+
         menuToggle.textContent =
-            menuIsOpen ? "✕" : "☰";
+            menuOpen ? "✕" : "☰";
+
     });
 
 
-    /* Close menu after selecting a link */
+    /* Close menu after clicking a link */
 
-    const navigationLinks =
+    const links =
         navLinks.querySelectorAll("a");
 
-    navigationLinks.forEach((link) => {
+
+    links.forEach((link) => {
 
         link.addEventListener("click", () => {
 
-            navLinks.classList.remove("active");
+            navLinks.classList.remove(
+                "active"
+            );
 
             menuToggle.setAttribute(
                 "aria-expanded",
                 "false"
             );
 
-            menuToggle.textContent = "☰";
+            menuToggle.textContent =
+                "☰";
+
         });
 
     });
@@ -56,57 +64,184 @@ if (menuToggle && navLinks) {
 }
 
 
-/* --------------------------
-   BACK TO TOP BUTTON
--------------------------- */
+/* =========================================
+   CLOSE MOBILE MENU WHEN CLICKING OUTSIDE
+========================================= */
+
+document.addEventListener("click", (event) => {
+
+    if (!menuToggle || !navLinks) {
+        return;
+    }
+
+
+    const clickedMenu =
+        menuToggle.contains(event.target);
+
+    const clickedNavigation =
+        navLinks.contains(event.target);
+
+
+    if (
+        !clickedMenu &&
+        !clickedNavigation
+    ) {
+
+        navLinks.classList.remove(
+            "active"
+        );
+
+        menuToggle.setAttribute(
+            "aria-expanded",
+            "false"
+        );
+
+        menuToggle.textContent =
+            "☰";
+    }
+
+});
+
+
+/* =========================================
+   BACK TO TOP
+========================================= */
 
 const backToTop =
-    document.getElementById("backToTop");
+    document.getElementById(
+        "backToTop"
+    );
 
 
 if (backToTop) {
 
-    window.addEventListener("scroll", () => {
+    window.addEventListener(
+        "scroll",
+        () => {
 
-        if (window.scrollY > 450) {
+            if (window.scrollY > 450) {
 
-            backToTop.classList.add("visible");
+                backToTop.classList.add(
+                    "visible"
+                );
 
-        } else {
+            } else {
 
-            backToTop.classList.remove("visible");
+                backToTop.classList.remove(
+                    "visible"
+                );
 
+            }
+
+        }
+    );
+
+
+    backToTop.addEventListener(
+        "click",
+        () => {
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+    );
+
+}
+
+
+/* =========================================
+   AUTO COPYRIGHT YEAR
+========================================= */
+
+const copyright =
+    document.getElementById(
+        "copyright"
+    );
+
+
+if (copyright) {
+
+    const year =
+        new Date().getFullYear();
+
+
+    copyright.textContent =
+        `© ${year} Dayana Russell`;
+
+}
+
+
+/* =========================================
+   NAVIGATION HIGHLIGHT
+========================================= */
+
+const sections =
+    document.querySelectorAll(
+        "section[id]"
+    );
+
+const navigationLinks =
+    document.querySelectorAll(
+        '.nav-links a[href^="#"]'
+    );
+
+
+function highlightNavigation() {
+
+    let currentSection = "";
+
+
+    sections.forEach((section) => {
+
+        const sectionTop =
+            section.offsetTop - 150;
+
+
+        if (
+            window.scrollY >=
+            sectionTop
+        ) {
+
+            currentSection =
+                section.getAttribute(
+                    "id"
+                );
         }
 
     });
 
 
-    backToTop.addEventListener("click", () => {
+    navigationLinks.forEach((link) => {
 
-        window.scrollTo({
-            top: 0,
-            behavior: "smooth"
-        });
+        link.classList.remove(
+            "current"
+        );
+
+
+        if (
+            link.getAttribute("href") ===
+            `#${currentSection}`
+        ) {
+
+            link.classList.add(
+                "current"
+            );
+        }
 
     });
 
 }
 
 
-/* --------------------------
-   AUTOMATIC COPYRIGHT YEAR
--------------------------- */
-
-const copyright =
-    document.getElementById("copyright");
+window.addEventListener(
+    "scroll",
+    highlightNavigation
+);
 
 
-if (copyright) {
+/* Run once when page loads */
 
-    const currentYear =
-        new Date().getFullYear();
-
-    copyright.textContent =
-        `© ${currentYear} Dayana Russell`;
-
-}
+highlightNavigation();
