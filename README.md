@@ -10,8 +10,6 @@ This portfolio is my little corner of the internet where I document projects, ce
 
 - 🖥️ IT Fundamentals
 - 🪟 Windows & Operating Systems
-- 🔐 Cybersecurity
-- 📋 Log Ingestion & Monitoring
 - 🛡️ System Hardening
 - 🔧 Troubleshooting
 - 💻 Hardware Architecture
