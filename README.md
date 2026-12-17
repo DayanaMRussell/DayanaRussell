@@ -2,7 +2,7 @@
 
 ### technology, but make it cute ♡
 
-Hi, I'm **Dayana** ♡ I'm an AI-Enabled Healthcare IT learner who believes technology doesn't have to look boring. I love combining creativity with technical problem-solving while building my knowledge of computers, operating systems, and troubleshooting.
+Hi, I'm **Dayana** ♡ I'm an emerging IT Support learner who believes technology doesn't have to look boring. I love combining creativity with technical problem-solving while building my knowledge of computers, operating systems, and troubleshooting.
 
 This portfolio is my little corner of the internet where I document projects, celebrate progress, and share the technical skills I'm developing. I'm constantly learning, experimenting, and becoming a more confident IT professional one project at a time. ୨୧
 
